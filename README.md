@@ -5,40 +5,6 @@ Integrantes: Di Fiore Ludmila (ludmila_difiore@hotmail.com).
 
 API pública que devuelve las plantas de un vivero (con el nombre de la tienda donde se consiguen), para que otros sistemas puedan consultarlas y cargarlas. Comparte la base de datos `vivero` con el sitio web de la entrega anterior.
 
-## Cómo levantarla
-
-1. Copiar el proyecto en `C:\xampp\htdocs\vivero-api`.
-2. Iniciar **Apache** y **MySQL** desde XAMPP.
-3. Probar `http://localhost/vivero-api/api/plantas` (en Postman o el navegador).
-
-La base `vivero` se crea y carga sola la primera vez (usa `db/vivero.sql`). Si la conexión es distinta (por defecto `root` sin contraseña), editar `config.php`.
-
-URL base de los ejemplos: `http://localhost/vivero-api/api`
-
-## Cómo probar
-
-### Con Bruno (colección incluida)
-
-1. En Bruno: *Open Collection* y elegir la carpeta `bruno/` de este repo.
-2. Elegir el entorno **local** (arriba a la derecha).
-3. Ejecutar los requests en orden, o *Run* sobre la colección. Cada uno tiene un assert con el código esperado.
-
-| Request | Prueba | Código |
-|---------|--------|--------|
-| 01 Listar plantas | Colección completa | 200 |
-| 02 / 03 Listar ordenado | Orden por un campo, asc y desc | 200 |
-| 04 Listar con orden inválido | Parámetro de orden inválido | 400 |
-| 05 Obtener planta por id | Una entidad por ID | 200 |
-| 06 Obtener planta inexistente | ID que no existe | 404 |
-| 07 Crear planta | POST válido (guarda el id creado) | 201 |
-| 08 Crear planta con datos inválidos | POST con datos faltantes | 400 |
-| 09 Modificar planta | PUT sobre la planta creada en el 07 | 200 |
-| 10 Modificar planta inexistente | PUT a un ID que no existe | 404 |
-| 11 Modificar planta con datos inválidos | PUT con datos inválidos | 400 |
-
-El 09 y el 11 usan el id creado en el 07, así que hay que correr el 07 antes. Cada ejecución del 07 crea una planta nueva.
-
-
 ## Endpoints
 
 | Método | URL | Descripción |
